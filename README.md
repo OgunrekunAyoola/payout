@@ -109,6 +109,22 @@ curl -i -X POST http://127.0.0.1:8000/api/webhooks/provider/ \
 `printf '%s'` rather than `echo` on purpose: `echo` appends a newline, that newline is part of
 the body, and the signature would then be computed over different bytes than curl sends.
 
+### Trying to forge one
+
+`scripts/try-webhook-attacks.sh` creates and submits a transfer, then sends four forged
+webhooks around one genuine delivery: a guessed signature, no signature, a valid signature
+copied onto an edited body, and a byte-for-byte replay. Only the genuine delivery moves the
+transfer; the first three forgeries are 401s, and the replay is authentic but deduped to a
+no-op.
+
+```bash
+sh scripts/try-webhook-attacks.sh                                     # against runserver
+SECRET=compose-demo-webhook-secret sh scripts/try-webhook-attacks.sh  # against Docker
+```
+
+`scripts/watch-db.sh` keeps a live view of the newest transfers and of every webhook delivery
+with the verdict it got, refreshing every two seconds.
+
 ---
 
 ## 2. Assumptions
