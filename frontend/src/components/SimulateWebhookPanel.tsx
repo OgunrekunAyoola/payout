@@ -15,13 +15,13 @@ export interface SimulateOutcome {
 /**
  * Stand in for the provider, from the browser.
  *
- * The brief asks for a way to simulate a webhook from the UI *or* curl instructions in
- * the README. This app does both, and the UI version is here because the interesting
- * behaviour of this system is invisible from the outside: an idempotent handler and a
- * broken one look identical until you deliver the same event twice.
+ * Webhooks can be simulated from the UI or with curl (see the README). The UI version
+ * is here because the interesting behaviour of this system is invisible from the
+ * outside: an idempotent handler and a broken one look identical until you deliver
+ * the same event twice.
  *
  * So the panel keeps the last event id and offers to send it again. That single button
- * is brief scenario A — same `event_id` delivered twice — and the backend answers the
+ * is scenario A — same `event_id` delivered twice — and the backend answers the
  * redelivery with "Event already applied; no change." while the transfer sits
  * unchanged. Sending a *fresh* completed event to a transfer that already completed is
  * scenario B/D, and comes back a 409 refusing to contradict a terminal state.

@@ -12,8 +12,8 @@ import { useRouter } from "next/navigation";
  *
  * Polling, and not something cleverer, on purpose. Server-Sent Events or a WebSocket
  * would push the change the moment it lands, but both need the backend to hold and
- * notify connections, and the brief puts background workers and infrastructure
- * explicitly out of scope. Polling costs one cheap read every few seconds, only while
+ * notify connections, and background workers and that kind of infrastructure
+ * are deliberately out of scope. Polling costs one cheap read every few seconds, only while
  * a transfer is actually pending or processing, and stops dead once the status is
  * terminal — a completed transfer is never going to change again, so continuing to
  * ask would be pure waste.

@@ -37,7 +37,7 @@ class TransitionTableTests(SimpleTestCase):
             frozenset({TransferStatus.COMPLETED, TransferStatus.FAILED}),
         )
         # Cancellation is only available before submission, which is the whole point of
-        # scenario E in the brief: once the provider has it, we cannot unilaterally
+        # scenario E: once the provider has it, we cannot unilaterally
         # withdraw it.
         self.assertFalse(
             can_transition(TransferStatus.PROCESSING, TransferStatus.CANCELLED)
@@ -45,7 +45,7 @@ class TransitionTableTests(SimpleTestCase):
 
     def test_terminal_states_have_no_outgoing_transitions(self):
         # TERMINAL_STATUSES is derived from the table rather than written down, so this
-        # pins the derivation to the three statuses the brief calls terminal. If someone
+        # pins the derivation to the three statuses that must be terminal. If someone
         # gives `completed` an outgoing edge, this fails rather than silently permitting
         # a completed transfer to change.
         self.assertEqual(

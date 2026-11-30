@@ -16,9 +16,9 @@ class TransferConflict(Exception):
 class IllegalTransition(TransferConflict):
     """The request itself asks for a forbidden move.
 
-    Retrying it unchanged will fail forever; the caller should stop. The brief is explicit
-    that invalid transitions must return a clear 4xx rather than being silently ignored,
-    and a caller can only act on that if the error names the move it rejected.
+    Retrying it unchanged will fail forever; the caller should stop. Invalid transitions
+    must return a clear 4xx rather than being silently ignored, and a caller can only
+    act on that if the error names the move it rejected.
     """
 
     def __init__(self, current: str, attempted: str) -> None:

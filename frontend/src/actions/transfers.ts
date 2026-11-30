@@ -132,7 +132,7 @@ export interface SimulateWebhookResult {
  *
  * `eventId` is optional and that option is the interesting part. Omit it and a fresh
  * event is minted, which is an ordinary settlement. Pass one back in and the same
- * event is delivered twice, which is the brief's scenario A: the second delivery must
+ * event is delivered twice, which is scenario A: the second delivery must
  * change nothing. Being able to trigger that from the UI means the idempotency story
  * can be *shown* rather than described.
  */

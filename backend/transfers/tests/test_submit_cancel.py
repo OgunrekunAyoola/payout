@@ -77,7 +77,7 @@ class CancelTests(APITestCase):
         self.assertTrue(transfer.is_terminal)
 
     def test_scenario_e_cancel_after_submit_is_rejected_409(self):
-        # Brief scenario E: once the provider has the transfer we cannot unilaterally
+        # Scenario E: once the provider has the transfer we cannot unilaterally
         # withdraw it. The refusal comes from the transition table, not a view check —
         # processing simply has no edge to cancelled.
         transfer = make_transfer()

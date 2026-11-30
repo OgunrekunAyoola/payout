@@ -6,8 +6,8 @@ settled asynchronously by signed provider webhooks.
 - `backend/` — Django 6 + Django REST Framework, SQLite
 - `frontend/` — Next.js 16 (App Router) + TypeScript
 
-Everything the brief asks for is implemented: the state machine, idempotent create, ops
-submit/cancel, the signed provider webhook with dedupe by `event_id`, scenarios A–E, and a
+It covers the whole lifecycle: the state machine, idempotent create, ops submit/cancel, the
+signed provider webhook with dedupe by `event_id`, the five failure scenarios A–E below, and a
 minimal UI that creates a transfer and watches its status change. **95 tests** — 57 backend,
 38 frontend.
 
@@ -113,7 +113,7 @@ the body, and the signature would then be computed over different bytes than cur
 
 ## 2. Assumptions
 
-**Auth is skipped**, as the brief permits. The transfer endpoints are open, and this is
+**Auth is out of scope.** The transfer endpoints are open, and this is
 declared explicitly in `settings.py` (`DEFAULT_PERMISSION_CLASSES: [AllowAny]`,
 `DEFAULT_AUTHENTICATION_CLASSES: []`) rather than left to DRF's defaults, so it reads as a
 decision instead of an accident. It does **not** extend to the webhook: that endpoint
@@ -200,8 +200,8 @@ status, three-stage line) above the provider id and timestamps, the two actions,
 simulator.
 
 Client components receive the server actions **as props** rather than importing them. That
-keeps them pure functions of their inputs, which is what makes the brief's named frontend test
-possible without standing up a server.
+keeps them pure functions of their inputs, which is what lets the key frontend test — illegal
+actions are disabled — run without standing up a server.
 
 #### The UI is organised around custody, not status
 
@@ -240,7 +240,7 @@ and that stillness is also true. A progress bar there would be a claim we have n
 Status stays live by polling — `router.refresh()` every 3s while anything on the page can still
 move, paused on a hidden tab, stopped dead at a terminal status. SSE or a WebSocket would push
 the change instead of asking for it, but both need the backend to hold and notify connections,
-and the brief puts that infrastructure out of scope.
+and that infrastructure is out of scope here.
 
 Timestamps are formatted with a pinned locale and `timeZone: "UTC"` so a server render and a
 browser hydration produce identical strings. The elapsed counter cannot satisfy that — it is
@@ -461,14 +461,14 @@ browser is what exposed it, which is the argument for doing that at all. Now loc
 
 ## 6. What I deliberately left out
 
-- **Auth on the transfer endpoints**, as the brief permits. The webhook is authenticated.
+- **Auth on the transfer endpoints.** The webhook is authenticated.
 - **Celery / Redis / background workers.** Nothing here needs to outlive a request.
-- **Real KYC, wallets, FX, ledgers.** Out of scope per the brief.
+- **Real KYC, wallets, FX, ledgers.** Out of scope: the subject here is the transfer lifecycle.
 - **An admin dashboard.** `WebhookEvent` is designed to be read during an investigation, but no
   UI reads it yet — the API and shell are enough at this size.
 - **Pagination controls in the UI.** The API paginates (50/page) and the list says so when there
-  is a second page. Building page controls would have added UI without exercising anything the
-  brief is testing.
+  is a second page. Building page controls would have added UI without exercising anything this
+  project is about.
 - **An OpenAPI schema and generated client.** `frontend/src/lib/types.ts` is hand-written, and
   is honest about being a claim about the server rather than proof.
 - **A real provider integration** — no HTTP, no timeouts, no retries.
@@ -595,5 +595,5 @@ and "it runs on a reviewer's machine" are one claim, not two.
 About **11 focused hours over two days** (12–13 Aug), measured from the commit record rather
 than estimated: commit timestamps span 11:14–17:51 on the first day (backend: state machine
 through webhook, plus a review pass over my own branches) and 12:05–16:41 on the second
-(frontend, a UI/UX pass, README). The brief's 8–12 hour expectation held without squeezing —
-mostly because the out-of-scope list was taken at its word.
+(frontend, a UI/UX pass, README). That was enough without cutting corners — mostly because
+the out-of-scope list was held to.
