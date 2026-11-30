@@ -45,7 +45,7 @@ const submitButton = () => screen.getByRole("button", { name: /submit/i });
 const cancelButton = () => screen.getByRole("button", { name: /cancel/i });
 
 /**
- * The brief's named frontend requirement: illegal actions must be disabled for
+ * The core frontend requirement: illegal actions must be disabled for
  * processing and terminal states.
  *
  * These are written per-status rather than as one loop, because the *reason* each

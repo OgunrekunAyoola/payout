@@ -2,7 +2,7 @@
  * The API contract, as TypeScript.
  *
  * Hand-written rather than generated: the backend publishes no OpenAPI schema (a
- * deliberate omission for an exercise this size), so these types are a *claim* about
+ * deliberate omission for a project this size), so these types are a *claim* about
  * the server, not proof. They are kept narrow — literal unions rather than `string` —
  * so that a backend change like renaming a status breaks compilation somewhere useful
  * instead of rendering an empty badge in production.

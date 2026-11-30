@@ -60,7 +60,7 @@ DATABASES = {
 }
 
 REST_FRAMEWORK = {
-    # The brief permits skipping auth for this exercise, so the transfer endpoints are
+    # Auth is out of scope for this project, so the transfer endpoints are
     # open and this is stated in the README rather than left to be discovered. Being
     # explicit here — rather than relying on DRF's defaults — keeps that a visible
     # decision instead of an accident of configuration.

@@ -104,7 +104,7 @@ export function submitBlockedReason(status: TransferStatus): string | null {
 export function cancelBlockedReason(status: TransferStatus): string | null {
   if (canCancel(status)) return null;
   if (status === "processing") {
-    // Scenario E in the brief. The wording matters: the user is not being told "no",
+    // Scenario E. The wording matters: the user is not being told "no",
     // they are being told who holds the transfer now and what will resolve it.
     return "Already with the provider. It can only be settled by their webhook, not cancelled here.";
   }

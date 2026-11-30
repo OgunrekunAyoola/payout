@@ -59,7 +59,7 @@ describe("transition rules", () => {
     }
   });
 
-  /** Scenario E in the brief: cancelling after submit is refused, and says why. */
+  /** Scenario E: cancelling after submit is refused, and says why. */
   it("explains that a processing transfer belongs to the provider", () => {
     expect(cancelBlockedReason("processing")).toMatch(/provider/i);
   });

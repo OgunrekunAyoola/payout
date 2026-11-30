@@ -21,7 +21,7 @@ is both an information leak and the one status a provider retries forever.
 Comparison is ``hmac.compare_digest`` rather than ``==``: string equality short-circuits
 at the first differing byte, so how long it takes leaks how much of a guess was right.
 
-A known limitation, accepted for this exercise: the signed material carries no timestamp,
+A known limitation, accepted at this size: the signed material carries no timestamp,
 so a captured request stays valid forever and can be replayed later (it re-enters the
 dedupe and re-judging machinery, which bounds the damage but does not eliminate it). The
 standard fix is signing ``timestamp || body`` and refusing stale timestamps; that needs

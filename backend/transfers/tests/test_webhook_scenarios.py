@@ -73,7 +73,7 @@ class WebhookHappyPathTests(APITestCase):
 
 @override_settings(PROVIDER_WEBHOOK_SECRET=WEBHOOK_TEST_SECRET)
 class WebhookScenarioTests(APITestCase):
-    """Scenarios A–D from the brief, one test each, named for their letter."""
+    """Scenarios A–D, one test each, named for their letter."""
 
     def test_scenario_a_same_event_id_delivered_twice_is_a_noop_200(self):
         # Event-level dedupe: the second delivery returns success and changes nothing.

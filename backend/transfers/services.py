@@ -50,7 +50,7 @@ def cancel_transfer(transfer: Transfer) -> Transfer:
     """Cancel a transfer that has not been submitted: ``pending`` → ``cancelled``.
 
     Only possible before submission — once the provider has it we cannot unilaterally
-    withdraw it (brief scenario E). No pre-check needed: nothing external is contacted,
+    withdraw it (scenario E). No pre-check needed: nothing external is contacted,
     so the transition table's own refusal is the whole story.
     """
     transfer.transition_to(TransferStatus.CANCELLED)
@@ -81,7 +81,7 @@ def apply_webhook_event(
     Redelivery is asymmetric, and the asymmetry matters:
 
     - Duplicate of an **applied** event → no-op. Its side effects already happened;
-      doing anything would double-apply (brief scenario A).
+      doing anything would double-apply (scenario A).
     - Duplicate of a **rejected** (or crash-stranded ``received``) event → judged again
       against *current* state. A rejection can be a function of timing — an event that
       arrived before our submit committed was rightly refused then, and wrongly refused
@@ -157,7 +157,7 @@ def _judge_event(event: WebhookEvent, target_status: str) -> WebhookEvent:
         transfer.transition_to(target_status)
     except TransferConflict:
         # Covers both the flat refusal (completed → failed: a contradiction after a
-        # terminal state, brief scenario B) and losing a race. Either way the event is
+        # terminal state, scenario B) and losing a race. Either way the event is
         # kept with its verdict, and a redelivery will be judged against fresh state.
         _record(event, WebhookEventOutcome.REJECTED_ILLEGAL_TRANSITION, transfer=transfer)
         raise
