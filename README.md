@@ -122,6 +122,18 @@ sh scripts/try-webhook-attacks.sh                                     # against 
 SECRET=compose-demo-webhook-secret sh scripts/try-webhook-attacks.sh  # against Docker
 ```
 
+### Racing two clicks
+
+`scripts/race.py` creates a pending transfer, then releases Submit and Cancel at the same
+moment from two threads held at a barrier, round after round. Exactly one wins each time,
+the loser gets a 409 and changes nothing, and the script says whether the compare-and-swap
+caught it ("lost the race"). It exits non-zero if both ever win, or if a cancelled transfer
+ever holds a provider id.
+
+```bash
+python3 scripts/race.py        # 20 rounds; pass a number for more
+```
+
 `scripts/watch-db.sh` keeps a live view of the newest transfers and of every webhook delivery
 with the verdict it got, refreshing every two seconds.
 
