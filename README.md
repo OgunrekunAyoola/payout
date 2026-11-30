@@ -134,8 +134,8 @@ ever holds a provider id.
 python3 scripts/race.py        # 20 rounds; pass a number for more
 ```
 
-`scripts/watch-db.sh` keeps a live view of the newest transfers and of every webhook delivery
-with the verdict it got, refreshing every two seconds.
+`scripts/watch-db.sh` keeps a live view of the newest transfers and of every authenticated
+webhook event with the verdict it got, refreshing every two seconds.
 
 ---
 
