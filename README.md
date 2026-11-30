@@ -109,6 +109,34 @@ curl -i -X POST http://127.0.0.1:8000/api/webhooks/provider/ \
 `printf '%s'` rather than `echo` on purpose: `echo` appends a newline, that newline is part of
 the body, and the signature would then be computed over different bytes than curl sends.
 
+### Trying to forge one
+
+`scripts/try-webhook-attacks.sh` creates and submits a transfer, then sends four forged
+webhooks around one genuine delivery: a guessed signature, no signature, a valid signature
+copied onto an edited body, and a byte-for-byte replay. Only the genuine delivery moves the
+transfer; the first three forgeries are 401s, and the replay is authentic but deduped to a
+no-op.
+
+```bash
+sh scripts/try-webhook-attacks.sh                                     # against runserver
+SECRET=compose-demo-webhook-secret sh scripts/try-webhook-attacks.sh  # against Docker
+```
+
+### Racing two clicks
+
+`scripts/race.py` creates a pending transfer, then releases Submit and Cancel at the same
+moment from two threads held at a barrier, round after round. Exactly one wins each time,
+the loser gets a 409 and changes nothing, and the script says whether the compare-and-swap
+caught it ("lost the race"). It exits non-zero if both ever win, or if a cancelled transfer
+ever holds a provider id.
+
+```bash
+python3 scripts/race.py        # 20 rounds; pass a number for more
+```
+
+`scripts/watch-db.sh` keeps a live view of the newest transfers and of every authenticated
+webhook event with the verdict it got, refreshing every two seconds.
+
 ---
 
 ## 2. Assumptions
